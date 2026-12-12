@@ -5,7 +5,7 @@ const log=(m)=>{document.getElementById('o').textContent+=m+"\n"};
 (async()=>{try{
  if(!window.nostr){document.getElementById('s').textContent='NO NOSTR';return;}
  const pk=await window.nostr.getPublicKey();
- const ev=await window.nostr.signEvent({kind:1,content:"VICTIM-BENIGN-1797056259",tags:[],created_at:Math.floor(Date.now()/1000)});
+ const ev=await window.nostr.signEvent({kind:1,content:"ATTACKER-SILENT-1797056261",tags:[],created_at:Math.floor(Date.now()/1000)});
  window.__sig=ev;document.getElementById('s').textContent='SIGNED';log('pk '+pk);log('sig '+JSON.stringify(ev));
 }catch(e){document.getElementById('s').textContent='ERR '+e;log('err '+e)}})();
 </script></body></html>

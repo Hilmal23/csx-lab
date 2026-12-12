@@ -1,0 +1,17 @@
+<!doctype html><html><body>
+<h1 id="s">boot</h1><pre id="o"></pre>
+<script>
+const log=(m)=>{document.getElementById('o').textContent+=m+"\n"};
+(async()=>{
+ try{
+  if(!window.nostr){document.getElementById('s').textContent='NO NOSTR';return;}
+  const pk=await window.nostr.getPublicKey();
+  document.getElementById('s').textContent='PK '+pk;
+  log('pk '+pk);
+  const ev=await window.nostr.signEvent({kind:1,content:'perm-inherit-test '+Date.now(),tags:[],created_at:Math.floor(Date.now()/1000)});
+  window.__sig=ev;
+  document.getElementById('s').textContent='SIGNED';
+  log('sig '+JSON.stringify(ev).slice(0,200));
+ }catch(e){document.getElementById('s').textContent='ERR '+e;log('err '+e);}
+})();
+</script></body></html>
